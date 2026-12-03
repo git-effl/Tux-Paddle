@@ -1,4 +1,4 @@
-# Tux Pong!
+# Tux Ping Pong!
 
 Description:
 
@@ -45,8 +45,8 @@ Extract the .zip file.
 
 Inside the extracted .zip file there will be another folder,put it on your SD Card at wiiu/apps
 
-Then launch Tux Pong! from the Wii U menu (Aroma)
-Or launch Tux Pong! from the Homebrew Launcher (Tiramisu,Mocha,Hakchi,etc.)
+Then launch Tux Ping Pong! from the Wii U menu (Aroma)
+Or launch Tux Ping Pong! from the Homebrew Launcher (Tiramisu,Mocha,Hakchi,etc.)
 
 Credits & Licensing:
 
