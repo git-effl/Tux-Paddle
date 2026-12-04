@@ -27,7 +27,7 @@ Download the latest .cia/.3dsx file from the Releases.
 For .3dsx files,just put it in your 3ds folder on your 3DS SD Card,then launch it with the Homebrew Launcher.
 
 For .cia files,just put it on your cias folder on your 3DS SD Card,then installit via FBI,or your preferred CIA installer,
-then a package should appear in your home menu after installing,open it! Then launch the Tux Pong game.
+then a package should appear in your home menu after installing,open it! Then launch the Tux Paddle! game.
 
 PS2 Installation:
 
