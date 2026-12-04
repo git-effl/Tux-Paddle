@@ -52,7 +52,7 @@ Credits & Licensing:
 
 This project relies on:
 
-<a href="https://scratchbox.dev/project/WDvpKgyogs2S">A Scratch Version of</a> <a href="https://github.com/NateXS/Pong">NateXS's Ping Pong game</a>  in Scratch.
+<a href="https://scratchbox.dev/project/WDvpKgyogs2S">The Scratch Version of</a> <a href="https://github.com/NateXS/Pong">NateXS's Ping Pong game</a>  in Scratch.
 
 Original Authors: <a href="https://github.com/NateXS">NateXS</a> and Dogo2009,aka Dogo6647 in GitHub: https://scratchbox.dev/user/Dogo2009 
 
