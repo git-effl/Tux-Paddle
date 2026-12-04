@@ -2,7 +2,7 @@
 
 Description:
 
-A fork of the <a href="https://scratchbox.dev/project/WDvpKgyogs2S">Scratch Version</a> of <a href="https://github.com/NateXS/Pong">NateXS's Ping Pong game</a>, built on the NateXS's runtime for Scratch. Based on Tux,the mascot for Linux,and Konqi,the mascot for KDE.
+A fork of the <a href="https://scratchbox.dev/project/WDvpKgyogs2S">Scratch Version</a> of <a href="https://github.com/NateXS/Pong">NateXS's Ping Pong game</a>, built on NateXS's runtime for Scratch. Based on Tux,the mascot for Linux,and Konqi,the mascot for KDE.
 
 You can play with a CPU (Singleplayer) or online! (Online Multiplayer is W.I.P,we're searching someone to fix it,AI CODE IS STRONGLY BANNED IN THIS REPO,to go under the specifications i sended over to Universal-DB).
 
