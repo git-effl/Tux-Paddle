@@ -1,8 +1,8 @@
-# Tux Ping Pong!
+# Tux Paddle!
 
 Description:
 
-A fork of the <a href="https://scratchbox.dev/project/WDvpKgyogs2S">Scratch Version</a> of <a href="https://github.com/NateXS/Pong">Nate Pong</a>, built on the Scratch Everywhere! runtime. Based on Tux,the mascot for Linux,and Konqi,the mascot for KDE.
+A fork of the <a href="https://scratchbox.dev/project/WDvpKgyogs2S">Scratch Version</a> of <a href="https://github.com/NateXS/Pong">NateXS's Ping Pong game</a>, built on the NateXS's runtime for Scratch. Based on Tux,the mascot for Linux,and Konqi,the mascot for KDE.
 
 You can play with a CPU (Singleplayer) or online! (Online Multiplayer is W.I.P,we're searching someone to fix it,AI CODE IS STRONGLY BANNED IN THIS REPO,to go under the specifications i sended over to Universal-DB).
 
@@ -45,21 +45,21 @@ Extract the .zip file.
 
 Inside the extracted .zip file there will be another folder,put it on your SD Card at wiiu/apps
 
-Then launch Tux Ping Pong! from the Wii U menu (Aroma)
-Or launch Tux Ping Pong! from the Homebrew Launcher (Tiramisu,Mocha,Hakchi,etc.)
+Then launch Tux Paddle! from the Wii U menu (Aroma)
+Or launch Tux Paddle! from the Homebrew Launcher (Tiramisu,Mocha,Hakchi,etc.)
 
 Credits & Licensing:
 
 This project relies on:
 
-<a href="https://scratchbox.dev/project/WDvpKgyogs2S">Nate Pong: Scratch Edition</a>,a port of <a href="https://github.com/NateXS/Pong">Nate Pong</a>  in Scratch.
+<a href="https://scratchbox.dev/project/WDvpKgyogs2S">A Scratch Version of</a> <a href="https://github.com/NateXS/Pong">NateXS's Ping Pong game</a>  in Scratch.
 
 Original Authors: <a href="https://github.com/NateXS">NateXS</a> and Dogo2009,aka Dogo6647 in GitHub: https://scratchbox.dev/user/Dogo2009 
 
-The Original Nate Pong is created by NateXS and its licensed under the MIT license,check the LICENSE-MIT file for more details.
+The Original Base for the Scratch port is created by NateXS and its licensed under the MIT license,check the LICENSE-MIT file for more details.
 
-Engine: Based on <a href="https://github.com/ScratchEverywhere/ScratchEverywhere">Scratch Everywhere!</a>.
-Scratch Everywhere is licensed under the LGPL3,check the LICENSE file for more details.
+Engine: Based on <a href="https://github.com/ScratchEverywhere/ScratchEverywhere">NateXS's runtime for Scratch</a>.
+licensed under the LGPL3,check the LICENSE file for more details.
 
 Fonts: Grand9K Pixel is created by Jayvee D. Enaguas and licensed under the CC BY-SA 3.0,check GRAND9KPIXEL-LICENSE.txt for more details,
 Noto Sans is licensed under the SIL Open Font License,check NOTOSANS-LICENSE.txt for more details.
