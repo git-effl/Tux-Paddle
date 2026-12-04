@@ -1,6 +1,6 @@
 BasicInfo:
-  Title                   : Tux-Pong
-  ProductCode             : TuxPong3DS
+  Title                   : Tux-Paddle
+  ProductCode             : TuxPaddle
   Logo                    : Homebrew # Nintendo / Licensed / Distributed / iQue / iQueForSystem
 
 RomFs:
