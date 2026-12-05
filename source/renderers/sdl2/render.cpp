@@ -118,6 +118,8 @@ bool Render::Init() {
     }
 #if defined(WEBOS) || defined(__PSP__) || defined(__PS4__)
     uint32_t sdlFlags = SDL_RENDERER_ACCELERATED;
+	#elif defined(VITA)
+	    uint32_t sdlFlags = SDL_RENDERER_SOFTWARE;  
 #else
     uint32_t sdlFlags = SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC;
 #endif
