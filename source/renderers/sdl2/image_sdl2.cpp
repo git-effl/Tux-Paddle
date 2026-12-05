@@ -155,7 +155,23 @@ nonstd::expected<void, std::string> Image_SDL2::setInitialTexture() {
     texture = SDL_CreateTextureFromSurface(renderer, surface);
     SDL_FreeSurface(surface);
 	#elit defined(VITA)
-	    texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STATIC, imgData.width, imgData.height);
+	        SDL_Surface *surface = SDL_CreateRGBSurfaceWithFormatFrom(imgData.pixels, imgData.width, imgData.height, 32, imgData.pitch, SDL_PIXELFORMAT_RGBA32);
+
+    if (!surface) {
+        return nonstd::make_unexpected("Failed to create surface: " + std::string(SDL_GetError()));
+    }
+
+    SDL_Surface *convert = SDL_ConvertSurfaceFormat(surface, SDL_PIXELFORMAT_RGBA8888, 0);
+    if (convert == NULL) {
+        SDL_FreeSurface(convert);
+        return nonstd::make_unexpected("Error converting image surface: " + std::string(SDL_GetError()));
+    }
+
+    SDL_FreeSurface(surface);
+    surface = convert;
+
+    texture = SDL_CreateTextureFromSurface(renderer, surface);
+    SDL_FreeSurface(surface);
 #else
     texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_STATIC, imgData.width, imgData.height);
 #endif
@@ -165,7 +181,7 @@ nonstd::expected<void, std::string> Image_SDL2::setInitialTexture() {
 
     SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND);
 
-#ifndef __PS4__
+#if !defined(__PS4__) && !defined(VITA)
     if (SDL_UpdateTexture(texture, nullptr, imgData.pixels, imgData.pitch) < 0) {
         return nonstd::make_unexpected("Failed to update texture: " + std::string(SDL_GetError()));
     }
