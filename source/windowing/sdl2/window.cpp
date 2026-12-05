@@ -26,7 +26,8 @@ SDL_Point touchPosition;
 
 bool WindowSDL2::init(int width, int height, const std::string &title) {
 #if defined(VITA)
-    SDL_setenv("VITA_DISABLE_TOUCH_BACK", "1", 1);
+    SDL_setenv("VITA_DISABLE_TOUCH_BACK", "1", 1)
+	SDL_SetHint("VITA_HINT_RENDER_DRIVER, "software");
 #endif
 
     uint32_t sdlFlags = 0;
