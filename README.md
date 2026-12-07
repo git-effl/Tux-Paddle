@@ -10,10 +10,9 @@ You can play with a CPU (Singleplayer) or online! (Online Multiplayer is W.I.P,w
 Story:
 Tux just learned Ping Pong!
 One day,Tux saw that his friend Konqi was so good at Ping Pong,
-he was able to beat the masters like
-Beastie,Nolok,Wilber and many more.. 
+he was able to beat all the masters of the game. 
 Tux thinked: "What if i wanted to beat him?"
-So he went home and mastered the game with his coach Gnu.
+So he went home and mastered the game with his coach.
 The next few days Tux went to Konqi and said:
 "Hello Konqi! Did you know i learned Ping Pong's Basics?" 
 Konqi said:
