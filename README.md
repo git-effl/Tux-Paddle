@@ -63,6 +63,8 @@ licensed under the LGPL3,check the LICENSE file for more details.
 Line 30 of source/windowing/sdl2/window.cpp [SDL_SetHint("SDL_HINT_RENDER_DRIVER", "software");] uses code derived from [SDL_hints.h](https://github.com/libsdl-org/SDL/blob/0000a4b07a9cf42ec8327bc2a5e466253a432b49/include/SDL_hints.h#L1944)
 licensed under [ZLIB](SDL2.txt)
 
+Uses VitaSDK,with [Vita Headers](https://github.com/vitasdk/vita-headers),licensed under MIT and [newlib](https://github.com/vitasdk/newlib),originally made by Red Hat and newlib contributors,forked to PSVita by VitaSDK, licensed under MIT/BSD.
+
 
 Fonts: Grand9K Pixel is created by Jayvee D. Enaguas and licensed under the CC BY-SA 3.0,check GRAND9KPIXEL-LICENSE.txt for more details,
 Noto Sans is licensed under the SIL Open Font License,check NOTOSANS-LICENSE.txt for more details.
