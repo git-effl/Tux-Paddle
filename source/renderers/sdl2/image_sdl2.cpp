@@ -79,6 +79,7 @@ void Image_SDL2::render(ImageRenderParams &params) {
     }
     freeTimer = maxFreeTimer;
 }
+}
 
 // I doubt you want to mess with this...
 void Image_SDL2::renderNineslice(double xPos, double yPos, double width, double height, double padding, bool centered) {
