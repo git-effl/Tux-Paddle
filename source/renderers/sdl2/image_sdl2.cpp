@@ -72,7 +72,10 @@ void Image_SDL2::render(ImageRenderParams &params) {
     } else {
         // if no brightness just render normal image
         SDL_SetTextureColorMod(texture, 255, 255, 255);
-        SDL_RenderCopyEx(renderer, texture, &subRect, &renderRect, rotation, &center, flip);
+		if(rotation == 0.0 && flip == SDL_FLIP_NONE) {
+			 SDL_RenderCopy(renderer, texture, &subRect, &renderRect);
+		} else {
+            SDL_RenderCopyEx(renderer, texture, &subRect, &renderRect, rotation, &center, flip);
     }
     freeTimer = maxFreeTimer;
 }
