@@ -72,8 +72,8 @@ bool Render::Init() {
     int windowWidth = 640;
     int windowHeight = 480;
 #elif defined(VITA)
-    int windowWidth = 960;
-    int windowHeight = 544;
+    int windowWidth = 480;
+    int windowHeight = 272;
 #elif defined(__PSP__)
     int windowWidth = 480;
     int windowHeight = 272;
@@ -128,6 +128,8 @@ bool Render::Init() {
         Log::logError("Could not create renderer: " + std::string(SDL_GetError()));
         return false;
     }
+    SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "0");
+	SDL_RenderSetLogicalSize(renderer, 480, 272);
 
     debugMode = true;
 
