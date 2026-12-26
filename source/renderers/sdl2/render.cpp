@@ -575,7 +575,7 @@ void Render::renderSprites() {
         //     SDL_RenderFillRect(renderer, &debugPointRect);
         // }
 
-        if (currentSprite->isStage) renderPenLayer();
+        // if (currentSprite->isStage) renderPenLayer();
     }
 
     if (speechManager) {
