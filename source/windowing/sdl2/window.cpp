@@ -97,7 +97,10 @@ bool WindowSDL2::init(int width, int height, const std::string &title) {
     resize(dw, dh);
 #else
     int dw, dh;
-#if defined(__PS4__) || defined(WEBOS) || defined(VITA)
+#if defined(VITA)
+	dw = 480;
+	dh = 272;
+   #elif defined(__PS4__) || defined(WEBOS)
     SDL_GetWindowSize(window, &dw, &dh);
 #else
     SDL_GetWindowSizeInPixels(window, &dw, &dh);
@@ -141,6 +144,9 @@ void WindowSDL2::pollEvents() {
                 int w, h;
 #ifdef RENDERER_OPENGL
                 SDL_GL_GetDrawableSize(window, &w, &h);
+#elif defined(VITA)
+	w = 480;
+	h = 272;
 #elif defined(__PS4__)
                 SDL_GetWindowSize(window, &w, &h);
 #else
@@ -181,7 +187,9 @@ void WindowSDL2::pollEvents() {
 }
 
 void WindowSDL2::calculatePixelDensity() {
-#ifndef __PS4__
+	#if defined(VITA)
+	    this->pixelDensity = 1.0f;
+#elif !defined __PS4__
     int logicalW, logicalH, pixelW, pixelH;
 
     SDL_GetWindowSize(window, &logicalW, &logicalH);
