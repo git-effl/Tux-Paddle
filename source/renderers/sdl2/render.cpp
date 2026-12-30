@@ -131,8 +131,8 @@ bool Render::Init() {
     renderer = SDL_CreateRenderer((SDL_Window *)globalWindow->getHandle(), -1, sdlFlags);
 #ifdef VITA
 	SDL_DestroyRenderer(renderer);
-	vitaSurface = SDLCreateRGBSurfaceWithFormat(0, 480, 272, 32, SDL_PIXERFORMAT_ABGR8888);
-	renderer = SDL_CreateSoftwareRenderer(vitaSurface);
+	VitaSurface = SDL_CreateRGBSurfaceWithFormat(0, 480, 272, 32, SDL_PIXELFORMAT_ABGR8888);
+	renderer = SDL_CreateSoftwareRenderer(VitaSurface);
 #endif
 	
     if (renderer == NULL) {
@@ -609,8 +609,8 @@ void Render::renderSprites() {
     }
 #endif
 
-    SDL_BlitScaled(vitaSurface, NULL, SDL_GetWindowSurface((SDL_Window *)globalWindow->getHandle()), NULL);
-	SDL_UpdateWindowSurface((SDL_Window *)globalWindow->getHandle()), NULL);
+    SDL_BlitScaled(VitaSurface, NULL, SDL_GetWindowSurface((SDL_Window *)globalWindow->getHandle()), NULL);
+	SDL_UpdateWindowSurface((SDL_Window *)globalWindow->getHandle());
 	
 }
 
