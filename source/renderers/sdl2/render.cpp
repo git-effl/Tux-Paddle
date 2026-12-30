@@ -32,7 +32,6 @@ char nickname[0x21];
 #ifdef VITA
 #include <cstring>
 #include <psp2/display.h>
-#include <psp/kernel/sysmem.h>
 #include <psp2/io/fcntl.h>
 #include <psp2/net/http.h>
 #include <psp2/net/net.h>
