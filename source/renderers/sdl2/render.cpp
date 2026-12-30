@@ -30,6 +30,9 @@ char nickname[0x21];
 #endif
 
 #ifdef VITA
+#include <cstring>
+#include <psp2/display.h>
+#include <psp/kernel/sysmem.h>
 #include <psp2/io/fcntl.h>
 #include <psp2/net/http.h>
 #include <psp2/net/net.h>
@@ -56,6 +59,9 @@ char nickname[0x21];
 Window *globalWindow = nullptr;
 SDL_Renderer *renderer = nullptr;
 SDL_Texture *penTexture = nullptr;
+#ifdef VITA
+SDL_Surface *VitaSurface = nullptr;
+#endif
 
 SpeechManagerSDL2 *speechManager = nullptr;
 
@@ -124,6 +130,12 @@ bool Render::Init() {
     uint32_t sdlFlags = SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC;
 #endif
     renderer = SDL_CreateRenderer((SDL_Window *)globalWindow->getHandle(), -1, sdlFlags);
+#ifdef VITA
+	SDL_DestroyRenderer(renderer);
+	vitaSurface = SDLCreateRGBSurfaceWithFormat(0, 480, 272, 32, SDL_PIXERFORMAT_ABGR8888);
+	renderer = SDL_CreateSoftwareRenderer(vitaSurface);
+#endif
+	
     if (renderer == NULL) {
         Log::logError("Could not create renderer: " + std::string(SDL_GetError()));
         return false;
