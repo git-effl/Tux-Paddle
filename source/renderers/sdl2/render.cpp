@@ -32,6 +32,7 @@ char nickname[0x21];
 #ifdef VITA
 #include <cstring>
 #include <psp2/display.h>
+#include <psp2/power.h>
 #include <psp2/io/fcntl.h>
 #include <psp2/net/http.h>
 #include <psp2/net/net.h>
@@ -79,6 +80,8 @@ bool Render::Init() {
 #elif defined(VITA)
     int windowWidth = 480;
     int windowHeight = 272;
+	scePowerSetArmClockFrequency(444);
+	scePowerSetBusClockFrequency(222);
 #elif defined(__PSP__)
     int windowWidth = 480;
     int windowHeight = 272;
