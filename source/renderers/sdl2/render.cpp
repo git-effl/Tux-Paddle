@@ -131,7 +131,7 @@ bool Render::Init() {
     renderer = SDL_CreateRenderer((SDL_Window *)globalWindow->getHandle(), -1, sdlFlags);
 #ifdef VITA
 	SDL_DestroyRenderer(renderer);
-	VitaSurface = SDL_CreateRGBSurfaceWithFormat(0, 480, 272, 32, SDL_PIXELFORMAT_ABGR8888);
+	VitaSurface = SDL_CreateRGBSurfaceWithFormat(0, 480, 272, 16, SDL_PIXELFORMAT_RGB565);
 	renderer = SDL_CreateSoftwareRenderer(VitaSurface);
 #endif
 	
@@ -502,7 +502,7 @@ void Render::beginFrame(int screen, int colorR, int colorG, int colorB) {
 
 void Render::endFrame(bool shouldFlush) {
     SDL_RenderPresent(renderer);
-    SDL_Delay(16);
+    SDL_Delay(30);
     hasFrameBegan = false;
 }
 
