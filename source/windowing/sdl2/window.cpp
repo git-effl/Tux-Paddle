@@ -28,8 +28,8 @@ bool WindowSDL2::init(int width, int height, const std::string &title) {
 #if defined(VITA)
     SDL_setenv("VITA_DISABLE_TOUCH_BACK", "1", 1);
 	SDL_SetHint(SDL_HINT_RENDER_DRIVER, "software");
-	width = 480;
-	height = 272;
+	width = 960;
+	height = 544;
 #endif
 
     uint32_t sdlFlags = 0;
