@@ -610,7 +610,9 @@ void Render::renderSprites() {
     }
 #endif
 
-    SDL_RenderPresent(renderer);
+    SDL_BlitScaled(vitaSurface, NULL, SDL_GetWindowSurface((SDL_Window *)globalWindow->getHandle()), NULL);
+	SDL_UpdateWindowSurface((SDL_Window *)globalWindow->getHandle()), NULL);
+	
 }
 
 void Render::renderPenLayer() {
