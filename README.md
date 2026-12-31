@@ -28,13 +28,13 @@ For .3dsx files,just put it in your 3ds folder on your 3DS SD Card,then launch i
 For .cia files,just put it on your cias folder on your 3DS SD Card,then installit via FBI,or your preferred CIA installer,
 then a package should appear in your home menu after installing,open it! Then launch the Tux Paddle! game.
 
-PSVita Installation:
+PSP Installation:
 
-Download the latest .vpk file from the Releases.
+Download the latest .PBP file from the releases
 
-Put the .vpk on your PSVita using molecularShell/VitaShell and install it.
+Put the .PBP on a folder on your PSP Memory card called PSP/GAME/TUXPADDLE
 
-Boot the game on the LiveArea!
+Boot the game on the XMB!
 
 Wii U Installation:
 
