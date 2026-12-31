@@ -30,9 +30,6 @@ char nickname[0x21];
 #endif
 
 #ifdef VITA
-#include <cstring>
-#include <psp2/display.h>
-#include <psp2/power.h>
 #include <psp2/io/fcntl.h>
 #include <psp2/net/http.h>
 #include <psp2/net/net.h>
@@ -59,9 +56,6 @@ char nickname[0x21];
 Window *globalWindow = nullptr;
 SDL_Renderer *renderer = nullptr;
 SDL_Texture *penTexture = nullptr;
-#ifdef VITA
-SDL_Surface *VitaSurface = nullptr;
-#endif
 
 SpeechManagerSDL2 *speechManager = nullptr;
 
@@ -78,10 +72,8 @@ bool Render::Init() {
     int windowWidth = 640;
     int windowHeight = 480;
 #elif defined(VITA)
-    int windowWidth = 480;
-    int windowHeight = 272;
-	scePowerSetArmClockFrequency(444);
-	scePowerSetBusClockFrequency(222);
+    int windowWidth = 960;
+    int windowHeight = 544;
 #elif defined(__PSP__)
     int windowWidth = 480;
     int windowHeight = 272;
@@ -126,24 +118,14 @@ bool Render::Init() {
     }
 #if defined(WEBOS) || defined(__PSP__) || defined(__PS4__)
     uint32_t sdlFlags = SDL_RENDERER_ACCELERATED;
-	#elif defined(VITA)
-	    uint32_t sdlFlags = SDL_RENDERER_SOFTWARE;  
 #else
     uint32_t sdlFlags = SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC;
 #endif
     renderer = SDL_CreateRenderer((SDL_Window *)globalWindow->getHandle(), -1, sdlFlags);
-#ifdef VITA
-	SDL_DestroyRenderer(renderer);
-	VitaSurface = SDL_CreateRGBSurfaceWithFormat(0, 480, 272, 16, SDL_PIXELFORMAT_RGB565);
-	renderer = SDL_CreateSoftwareRenderer(VitaSurface);
-#endif
-	
     if (renderer == NULL) {
         Log::logError("Could not create renderer: " + std::string(SDL_GetError()));
         return false;
     }
-    SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "0");
-	SDL_RenderSetLogicalSize(renderer, 480, 272);
 
     debugMode = true;
 
@@ -505,7 +487,7 @@ void Render::beginFrame(int screen, int colorR, int colorG, int colorB) {
 
 void Render::endFrame(bool shouldFlush) {
     SDL_RenderPresent(renderer);
-    SDL_Delay(30);
+    SDL_Delay(16);
     hasFrameBegan = false;
 }
 
@@ -589,7 +571,7 @@ void Render::renderSprites() {
         //     SDL_RenderFillRect(renderer, &debugPointRect);
         // }
 
-        // if (currentSprite->isStage) renderPenLayer();
+        if (currentSprite->isStage) renderPenLayer();
     }
 
     if (speechManager) {
@@ -612,9 +594,7 @@ void Render::renderSprites() {
     }
 #endif
 
-    SDL_BlitScaled(VitaSurface, NULL, SDL_GetWindowSurface((SDL_Window *)globalWindow->getHandle()), NULL);
-	SDL_UpdateWindowSurface((SDL_Window *)globalWindow->getHandle());
-	
+    SDL_RenderPresent(renderer);
 }
 
 void Render::renderPenLayer() {

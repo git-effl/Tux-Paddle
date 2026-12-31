@@ -27,9 +27,6 @@ SDL_Point touchPosition;
 bool WindowSDL2::init(int width, int height, const std::string &title) {
 #if defined(VITA)
     SDL_setenv("VITA_DISABLE_TOUCH_BACK", "1", 1);
-	SDL_SetHint(SDL_HINT_RENDER_DRIVER, "software");
-	width = 960;
-	height = 544;
 #endif
 
     uint32_t sdlFlags = 0;
@@ -57,8 +54,6 @@ bool WindowSDL2::init(int width, int height, const std::string &title) {
 
 #ifdef WEBOS
     Uint32 flags = SDL_WINDOW_FULLSCREEN | SDL_WINDOW_ALLOW_HIGHDPI;
-#elif defined(VITA)
-	Uint32 flags = SDL_WINDOW_SHOWN;
 #else
     Uint32 flags = SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI;
 #endif
@@ -97,10 +92,7 @@ bool WindowSDL2::init(int width, int height, const std::string &title) {
     resize(dw, dh);
 #else
     int dw, dh;
-#if defined(VITA)
-	dw = 480;
-	dh = 272;
-   #elif defined(__PS4__) || defined(WEBOS)
+#if defined(__PS4__) || defined(WEBOS)
     SDL_GetWindowSize(window, &dw, &dh);
 #else
     SDL_GetWindowSizeInPixels(window, &dw, &dh);
@@ -144,9 +136,6 @@ void WindowSDL2::pollEvents() {
                 int w, h;
 #ifdef RENDERER_OPENGL
                 SDL_GL_GetDrawableSize(window, &w, &h);
-#elif defined(VITA)
-	w = 480;
-	h = 272;
 #elif defined(__PS4__)
                 SDL_GetWindowSize(window, &w, &h);
 #else
@@ -187,9 +176,7 @@ void WindowSDL2::pollEvents() {
 }
 
 void WindowSDL2::calculatePixelDensity() {
-	#if defined(VITA)
-	    this->pixelDensity = 1.0f;
-#elif !defined __PS4__
+#ifndef __PS4__
     int logicalW, logicalH, pixelW, pixelH;
 
     SDL_GetWindowSize(window, &logicalW, &logicalH);
